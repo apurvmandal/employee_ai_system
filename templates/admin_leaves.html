@@ -1,0 +1,57 @@
+{% extends "base.html" %}{% block title %}Manage Leaves{% endblock %}
+{% block content %}
+<div class="page-header fade-in"><div><h1 class="page-title">Manage Leave Requests</h1><p class="page-subtitle">Approve or reject employee leave requests.</p></div></div>
+<div class="table-card fade-in-up">
+    {% if leaves | length == 0 %}
+    <div class="empty-state"><h3>No Leave Requests</h3><p>There are no leave requests to review.</p></div>
+    {% else %}
+    <div class="table-responsive"><table class="data-table" id="admin-table"><thead><tr><th>#</th><th>Employee</th><th>Dept</th><th>Type</th><th>Start</th><th>End</th><th>Days</th><th>Reason</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+    {% for leave in leaves %}
+    <tr class="fade-in-up" style="animation-delay:{{ loop.index * 0.04 }}s" id="row-{{ leave.id }}">
+        <td class="cell-id">{{ loop.index }}</td>
+        <td><strong>{{ leave.user.name }}</strong></td>
+        <td>{{ leave.user.department }}</td>
+        <td><span class="leave-type-badge type-{{ leave.leave_type.value }}">{{ leave.leave_type.value | capitalize }}</span></td>
+        <td>{{ leave.start_date.strftime('%d %b') }}</td>
+        <td>{{ leave.end_date.strftime('%d %b') }}</td>
+        <td>{{ (leave.end_date - leave.start_date).days + 1 }}</td>
+        <td class="cell-reason">{{ leave.reason or '—' }}</td>
+        <td id="status-{{ leave.id }}"><span class="status-badge status-{{ leave.status.value }}">{{ leave.status.value | capitalize }}</span></td>
+        <td id="actions-{{ leave.id }}">
+            {% if leave.status.value == 'pending' %}
+            <div class="action-btns">
+                <button class="btn-sm btn-approve" onclick="handleAction({{ leave.id }},'approved')">✅ Approve</button>
+                <button class="btn-sm btn-reject" onclick="handleAction({{ leave.id }},'rejected')">❌ Reject</button>
+            </div>
+            {% else %}
+            <span class="text-muted">{{ leave.admin_remark or 'Done' }}</span>
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+    </tbody></table></div>
+    {% endif %}
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+async function handleAction(id, action) {
+    const remark = action === 'rejected' ? prompt('Rejection reason (optional):') || '' : '';
+    try {
+        const r = await fetch('/admin/leaves/' + id + '/action', {
+            method: 'POST', headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({action, remark})
+        });
+        if (r.ok) {
+            const badge = action === 'approved'
+                ? '<span class="status-badge status-approved">✅ Approved</span>'
+                : '<span class="status-badge status-rejected">❌ Rejected</span>';
+            document.getElementById('status-' + id).innerHTML = badge;
+            document.getElementById('actions-' + id).innerHTML = '<span class="text-muted">' + (remark || 'Done') + '</span>';
+        } else {
+            alert('Failed to update leave.');
+        }
+    } catch (e) { alert('Error: ' + e.message); }
+}
+</script>
+{% endblock %}

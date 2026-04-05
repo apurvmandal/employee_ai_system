@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block title %}Apply Leave{% endblock %}
+{% block content %}
+<div class="page-header fade-in"><div><h1 class="page-title">Apply for Leave</h1><p class="page-subtitle">Submit a new leave request.</p></div></div>
+<div class="form-card fade-in-up">
+    {% if success %}<div class="alert alert-success">✅ {{ success }}</div>{% endif %}
+    {% if error %}<div class="alert alert-error">⚠️ {{ error }}</div>{% endif %}
+    <form method="POST" action="/apply_leave" class="leave-form" id="apply-form">
+        <div class="form-row"><div class="form-group"><label for="leave_type">Leave Type</label><div class="input-wrapper"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><select id="leave_type" name="leave_type" required><option value="" disabled selected>Select leave type</option><option value="sick">🏥 Sick Leave</option><option value="casual">☀️ Casual Leave</option><option value="earned">⭐ Earned Leave</option><option value="other">📋 Other</option></select></div></div></div>
+        <div class="form-row form-row-2">
+            <div class="form-group"><label for="start_date">Start Date</label><div class="input-wrapper"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><input type="date" id="start_date" name="start_date" required></div></div>
+            <div class="form-group"><label for="end_date">End Date</label><div class="input-wrapper"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><input type="date" id="end_date" name="end_date" required></div></div>
+        </div>
+        <div class="form-group"><label for="reason">Reason</label><div class="input-wrapper textarea-wrapper"><textarea id="reason" name="reason" rows="4" placeholder="Briefly describe the reason..."></textarea></div></div>
+        <div class="form-actions"><a href="/dashboard" class="btn btn-ghost">Cancel</a><button type="submit" class="btn btn-primary" id="submit-leave">Submit Request ✈️</button></div>
+    </form>
+</div>
+{% endblock %}

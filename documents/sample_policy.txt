@@ -1,0 +1,122 @@
+COMPANY LEAVE POLICY DOCUMENT
+==============================
+Effective Date: January 1, 2025
+Last Updated: March 15, 2025
+Company: TechVista Solutions Pvt. Ltd.
+
+1. LEAVE TYPES AND ENTITLEMENTS
+-------------------------------
+
+1.1 Casual Leave (CL)
+- Each employee is entitled to 12 casual leaves per calendar year.
+- Casual leave cannot be carried forward to the next year.
+- A maximum of 3 consecutive casual leaves can be taken at a time.
+- Casual leave must be applied at least 1 day in advance, except in emergencies.
+
+1.2 Sick Leave (SL)
+- Each employee is entitled to 12 sick leaves per calendar year.
+- Sick leave of more than 2 consecutive days requires a medical certificate.
+- Unused sick leaves can be carried forward up to a maximum of 30 days.
+- Sick leave can be applied on the same day or retroactively within 3 days.
+
+1.3 Earned Leave / Privilege Leave (EL)
+- Each employee is entitled to 15 earned leaves per calendar year.
+- Earned leave must be applied at least 7 days in advance.
+- Earned leaves can be carried forward up to a maximum of 45 days.
+- A minimum of 3 consecutive days must be taken when availing earned leave.
+- Earned leave can be encashed at the time of separation from the company.
+
+1.4 Other Leave Types
+- Maternity Leave: 26 weeks for female employees (as per government norms).
+- Paternity Leave: 5 working days within 1 month of child's birth.
+- Bereavement Leave: 5 working days for immediate family members.
+- Marriage Leave: 3 working days (one-time, requires prior notice).
+- Compensatory Off: Can be availed within 30 days of working on a holiday.
+
+2. LEAVE APPLICATION PROCEDURE
+-------------------------------
+
+2.1 How to Apply
+- All leave applications must be submitted through the Employee Leave Management System.
+- Emergency leaves may be communicated via phone or email and regularized in the system within 2 working days.
+- Leave applications must include the type of leave, start date, end date, and a brief reason.
+
+2.2 Approval Process
+- Leave applications are reviewed by the reporting manager.
+- Casual leave and sick leave of up to 2 days are auto-approved by the system.
+- All other leaves require manager approval within 2 working days.
+- If not approved or rejected within 2 working days, the leave is auto-approved.
+
+2.3 Cancellation
+- Approved leaves can be cancelled up to 1 day before the start date.
+- Partial cancellation is allowed for multi-day leaves.
+
+3. LEAVE BALANCE AND TRACKING
+-------------------------------
+
+3.1 Leave Balance
+- Leave balances are updated on the 1st of each month.
+- Employees can view their current leave balance anytime through the Leave Management System.
+- Negative leave balance is not allowed except in medical emergencies with HR approval.
+
+3.2 Leave Without Pay (LWP)
+- If an employee has exhausted all leave balances, additional leaves are marked as Leave Without Pay.
+- LWP of more than 5 days in a month requires VP-level approval.
+- Continuous LWP of more than 30 days may lead to separation proceedings.
+
+4. HOLIDAYS
+-------------------------------
+
+4.1 Public Holidays
+The company observes the following public holidays:
+- Republic Day (January 26)
+- Holi (March)
+- Independence Day (August 15)
+- Gandhi Jayanti (October 2)
+- Diwali (October/November)
+- Christmas (December 25)
+- New Year's Day (January 1)
+
+4.2 Additional Holidays
+- Employees get 2 optional holidays per year from a list published at the beginning of each year.
+- Optional holidays must be communicated 3 days in advance.
+
+5. WORK FROM HOME POLICY
+-------------------------------
+
+5.1 Eligibility
+- All employees who have completed 6 months in the organization are eligible for work from home.
+- Work from home is allowed up to 2 days per week, subject to manager approval.
+- Work from home is not a substitute for leave and employees must be available during working hours.
+
+5.2 Expectations
+- Employees must be reachable via company communication tools during working hours (9 AM - 6 PM).
+- Attendance must be marked in the system on WFH days.
+- Internet connectivity and a quiet workspace are mandatory requirements.
+
+6. GENERAL RULES
+-------------------------------
+
+6.1 Attendance
+- Regular working hours are 9:00 AM to 6:00 PM, Monday to Friday.
+- A grace period of 15 minutes is allowed for arrival.
+- Half-day leave can be taken: First Half (9 AM - 1 PM) or Second Half (2 PM - 6 PM).
+
+6.2 Unauthorized Absence
+- Absence without prior approval or communication is considered unauthorized.
+- 3 consecutive days of unauthorized absence may result in disciplinary action.
+- Repeated unauthorized absences may lead to termination.
+
+6.3 Probation Period
+- Employees on probation are entitled to 1 casual leave and 1 sick leave per month.
+- Earned leave accrual begins after confirmation (typically after 6 months).
+
+7. CONTACT INFORMATION
+-------------------------------
+
+For any queries regarding the leave policy, please contact:
+- HR Department: hr@techvista.com
+- Employee Helpdesk: helpdesk@techvista.com
+- Phone: +91-80-1234-5678
+
+This policy is subject to change. Employees will be notified of any updates via email and the company intranet.

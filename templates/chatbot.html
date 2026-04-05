@@ -1,0 +1,34 @@
+{% extends "base.html" %}{% block title %}AI Assistant{% endblock %}
+{% block content %}
+<div class="page-header fade-in"><div><h1 class="page-title">AI Policy Assistant</h1><p class="page-subtitle">Ask about company policies, leave rules, and more.</p></div><div class="header-actions">{% if user.is_admin %}<label for="doc-upload" class="btn btn-ghost upload-btn">📄 Upload Policy Doc</label><input type="file" id="doc-upload" accept=".pdf,.txt,.text" style="display:none">{% endif %}</div></div>
+<div class="chat-container fade-in-up" id="chat-container">
+    <div class="chat-messages" id="chat-messages">
+        <div class="chat-welcome">
+            <div class="welcome-icon"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+            <h3>Hello, {{ user.name }}! 👋</h3>
+            <p>I can answer questions about company policies. Try:</p>
+            <div class="suggestion-chips">
+                <button class="chip" onclick="askSuggestion(this)">How many sick leaves do I get?</button>
+                <button class="chip" onclick="askSuggestion(this)">What is the WFH policy?</button>
+                <button class="chip" onclick="askSuggestion(this)">How to apply for earned leave?</button>
+                <button class="chip" onclick="askSuggestion(this)">What are the public holidays?</button>
+            </div>
+        </div>
+    </div>
+    <div class="upload-status" id="upload-status" style="display:none"><div class="upload-progress"><div class="spinner-small"></div><span id="upload-text">Uploading...</span></div></div>
+    <div class="chat-input-area"><div class="chat-input-wrapper"><textarea id="chat-input" placeholder="Ask about company policies..." rows="1" onkeydown="handleKeyDown(event)"></textarea><button class="send-btn" id="send-btn" onclick="sendMessage()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button></div></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+const chatMessages=document.getElementById('chat-messages'),chatInput=document.getElementById('chat-input'),sendBtn=document.getElementById('send-btn'),docUpload=document.getElementById('doc-upload'),uploadStatus=document.getElementById('upload-status'),uploadText=document.getElementById('upload-text');
+chatInput.addEventListener('input',function(){this.style.height='auto';this.style.height=Math.min(this.scrollHeight,120)+'px';});
+function handleKeyDown(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage();}}
+function askSuggestion(b){chatInput.value=b.textContent;sendMessage();}
+function addMessage(c,isUser){const w=chatMessages.querySelector('.chat-welcome');if(w)w.remove();const d=document.createElement('div');d.className='chat-message '+(isUser?'user-message':'bot-message')+' fade-in';const a=document.createElement('div');a.className='msg-avatar';a.textContent=isUser?'{{ user.name[0]|upper }}':'AI';const b=document.createElement('div');b.className='msg-bubble';b.textContent=c;if(isUser){d.appendChild(b);d.appendChild(a);}else{d.appendChild(a);d.appendChild(b);}chatMessages.appendChild(d);chatMessages.scrollTop=chatMessages.scrollHeight;return b;}
+function addTyping(){const w=chatMessages.querySelector('.chat-welcome');if(w)w.remove();const d=document.createElement('div');d.className='chat-message bot-message fade-in';d.id='typing';const a=document.createElement('div');a.className='msg-avatar';a.textContent='AI';const b=document.createElement('div');b.className='msg-bubble typing-bubble';b.innerHTML='<span class="dot"></span><span class="dot"></span><span class="dot"></span>';d.appendChild(a);d.appendChild(b);chatMessages.appendChild(d);chatMessages.scrollTop=chatMessages.scrollHeight;}
+function removeTyping(){const t=document.getElementById('typing');if(t)t.remove();}
+async function sendMessage(){const q=chatInput.value.trim();if(!q)return;addMessage(q,true);chatInput.value='';chatInput.style.height='auto';sendBtn.disabled=true;addTyping();try{const r=await fetch('/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q})});removeTyping();if(r.ok){const d=await r.json();addMessage(d.answer,false);}else{addMessage('Something went wrong. Please try again.',false);}}catch(e){removeTyping();addMessage('Connection error.',false);}sendBtn.disabled=false;chatInput.focus();}
+docUpload.addEventListener('change',async function(){const f=this.files[0];if(!f)return;uploadStatus.style.display='flex';uploadText.textContent='Uploading '+f.name+'...';const fd=new FormData();fd.append('file',f);try{const r=await fetch('/upload_policy',{method:'POST',body:fd});const d=await r.json();uploadText.textContent=r.ok?'✅ '+d.message:'❌ '+(d.error||'Failed.');if(r.ok)addMessage('📄 "'+f.name+'" uploaded and indexed!',false);}catch(e){uploadText.textContent='❌ Upload failed.';}setTimeout(()=>{uploadStatus.style.display='none';},4000);this.value='';});
+</script>
+{% endblock %}
