@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Employee Leave Management System (with AI Chatbot)
 
 A fully responsive, production-ready full-stack application for managing employee leaves, checking leave balances, and answering company policy questions through a Retrieval-Augmented Generation (RAG) AI Chatbot.
@@ -80,7 +79,3 @@ By default, an Admin account will automatically be created in your database if o
 
 * **OpenAI Quota Limits (`429 Error`):** If you attempt to upload a new document to the chatbot or attempt to chat and receive a *500 Internal Server Error*, you most likely have exhausted your OpenAI API credits (`insufficient_quota`). You will need to add credits manually to your API Platform account.
 * **Pinecone Subdependency Issues:** Certain versions of `langchain-pinecone` require outdated versions of `numpy` that do not work cleanly on Windows machines running standard configurations. This system has a built-in FAISS fallback layer to safely absorb that error.
-=======
-# employee_ai_system
-this is RAG app;ication
->>>>>>> 1f91531decc17b54476c3197a7b0b78e4ff76b10
