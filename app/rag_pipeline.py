@@ -88,7 +88,7 @@ def _init_pinecone_store(chunks=None):
     try:
         
 
-        api_key = os.getenv("PINECONE_KEY")
+        api_key = os.getenv("PINECONE_API_KEY")
         index_name = "company-policies"
 
         pc = Pinecone(api_key=api_key)
