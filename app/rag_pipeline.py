@@ -20,7 +20,6 @@ from dotenv import load_dotenv
 from pinecone import Pinecone, ServerlessSpec
 from langchain_community.vectorstores import Pinecone as LangchainPinecone
 api_key = os.getenv("PINECONE_API_KEY")
-print("api_key")
 
 
 logger = logging.getLogger(__name__)
@@ -53,7 +52,7 @@ def _get_embeddings() -> OpenAIEmbeddings:
     global _embeddings
     if _embeddings is None:
         _embeddings = OpenAIEmbeddings(
-            api_key=api_key,
+            api_key=os.getenv("OPENAI_API_KEY"),,
             model="text-embedding-3-small"
         )
     return _embeddings
@@ -139,7 +138,7 @@ def _build_chain():
 
     retriever = _vector_store.as_retriever(search_kwargs={"k": 4})
     llm = ChatOpenAI(
-        api_key = api_key,
+        api_key = os.getenv("OPENAI_API_KEY"),
         model="gpt-3.5-turbo", 
         temperature=0.2, 
         max_tokens=100
