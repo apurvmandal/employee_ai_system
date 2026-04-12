@@ -17,10 +17,11 @@ from langchain_core.runnables import RunnablePassthrough
 
 from dotenv import load_dotenv
 
+# Load environment variables
+load_dotenv()
+
 from pinecone import Pinecone, ServerlessSpec
 from langchain_community.vectorstores import Pinecone as LangchainPinecone
-api_key = os.getenv("PINECONE_KEY")
-
 
 logger = logging.getLogger(__name__)
 
@@ -52,7 +53,7 @@ def _get_embeddings() -> OpenAIEmbeddings:
     global _embeddings
     if _embeddings is None:
         _embeddings = OpenAIEmbeddings(
-            api_key=api_key,
+            api_key=os.getenv("OPENAI_API_KEY"),
             model="text-embedding-3-small"
         )
     return _embeddings
@@ -86,22 +87,32 @@ def _init_pinecone_store(chunks=None):
     """Initialize Pinecone vector store using langchain_community."""
     global _vector_store
     try:
-        
-
-        api_key = os.getenv("PINECONE_KEY")
+        pinecone_key = os.getenv("PINECONE_API_KEY")
         index_name = "company-policies"
 
-        pc = Pinecone(api_key=api_key)
+        logger.info(f"Retrieved Pinecone Key (length={len(pinecone_key) if pinecone_key else 'None'})")
+
+        if not pinecone_key:
+            raise ValueError("PINECONE_KEY not found in environment")
+
+        # Explicitly set environment variable as some LangChain integrations depend on it
+        
+
+        pc = Pinecone(api_key=pinecone_key)
 
         # Create index if it doesn't exist
         existing_indexes = [idx.name for idx in pc.list_indexes()]
         if index_name not in existing_indexes:
+            logger.info(f"Creating Pinecone index: {index_name}...")
             pc.create_index(
                 name=index_name,
                 dimension=1536,
                 metric="cosine",
                 spec=ServerlessSpec(cloud="aws", region="us-east-1"),
             )
+            import time
+            # Wait a moment for index to be ready
+            time.sleep(5)
             logger.info(f"Created Pinecone index: {index_name}")
 
         embeddings = _get_embeddings()
@@ -138,7 +149,7 @@ def _build_chain():
 
     retriever = _vector_store.as_retriever(search_kwargs={"k": 4})
     llm = ChatOpenAI(
-        api_key = api_key,
+        api_key = os.getenv("OPENAI_API_KEY"),
         model="gpt-3.5-turbo", 
         temperature=0.2, 
         max_tokens=100
