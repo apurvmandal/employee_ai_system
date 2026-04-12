@@ -20,6 +20,7 @@ from dotenv import load_dotenv
 from pinecone import Pinecone, ServerlessSpec
 from langchain_community.vectorstores import Pinecone as LangchainPinecone
 api_key = os.getenv("PINECONE_API_KEY")
+print("api_key")
 
 
 logger = logging.getLogger(__name__)
