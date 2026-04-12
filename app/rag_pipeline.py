@@ -52,7 +52,7 @@ def _get_embeddings() -> OpenAIEmbeddings:
     global _embeddings
     if _embeddings is None:
         _embeddings = OpenAIEmbeddings(
-            api_key=os.getenv("OPENAI_API_KEY"),,
+            api_key=os.getenv("OPENAI_API_KEY"),
             model="text-embedding-3-small"
         )
     return _embeddings
