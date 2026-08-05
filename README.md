@@ -2,7 +2,7 @@
 
 A fully responsive, production-ready full-stack application for managing employee leaves, checking leave balances, and answering company policy questions through a Retrieval-Augmented Generation (RAG) AI Chatbot.
 
-## 🚀 Features
+## 🚀 Features/Apurv
 
 - **Employee Portal**: Apply for leaves, check historical requests, and view current leave allocations.
 - **Admin Management System**: Admin users can securely approve or reject incoming leave requests directly through an administrative dashboard.
